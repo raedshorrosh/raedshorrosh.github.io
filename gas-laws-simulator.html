@@ -21,10 +21,10 @@
 
   #stage-wrapper {
     position: relative;
-    width: min(100vw, calc(100vh * 650 / 500));
-    height: min(100vh, calc(100vw * 500 / 650));
+    width: min(100vw, calc(100vh * 650 / 580));
+    height: min(100vh, calc(100vw * 580 / 650));
     max-width: 1170px;
-    max-height: 900px;
+    max-height: 1044px;
     box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
     border-radius: 6px;
     overflow: hidden;
@@ -37,7 +37,7 @@
     top: 0;
     left: 0;
     width: 650px;
-    height: 500px;
+    height: 580px;
     transform-origin: top left;
     background: radial-gradient(ellipse at 50% 45%, #9cb6ba 0%, #85a2a6 58%, #5e787c 100%);
     overflow: hidden;
@@ -192,7 +192,7 @@
     position: absolute;
     inset: 0;
     width: 650px;
-    height: 500px;
+    height: 580px;
     pointer-events: none;
   }
 
@@ -200,9 +200,9 @@
   #particle-canvas {
     position: absolute;
     left: 142px;
-    top: 134px;
+    top: 297px;
     width: 162px;
-    height: 266px;
+    height: 206px;
     pointer-events: none;
     z-index: 12;
   }
@@ -277,7 +277,7 @@
   /* Volume Readout */
   #volume-display {
     left: 22px;
-    top: 126px;
+    top: 286px;
     width: 102px;
     padding-bottom: 7px;
   }
@@ -317,14 +317,34 @@
   /* Pressure Readout */
   #pressure-display {
     left: 325px;
-    top: 258px;
+    top: 362px;
     width: 96px;
+  }
+
+  /* External Pressure Readout & Controls */
+  #ext-pressure-display {
+    left: 22px;
+    top: 156px;
+    width: 102px;
+    padding-bottom: 7px;
+    background: linear-gradient(180deg, #324e63 0%, #243b4d 100%);
+    border-color: rgba(190, 224, 248, 0.38);
+  }
+  #ext-pressure-display .vol-btn {
+    background: linear-gradient(180deg, #4b7494 0%, #31516b 100%);
+  }
+  #ext-pressure-display .vol-btn.ext-reset-btn {
+    width: auto;
+    padding: 0 5px;
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0;
   }
 
   /* Temperature Readout (moves with mercury) */
   #temp-display {
     left: 24px;
-    top: 300px;
+    top: 380px;
     width: 98px;
     transition: top 0.06s linear;
   }
@@ -402,7 +422,7 @@
   /* Dial Labels */
   .dial-label {
     position: absolute;
-    top: 414px;
+    top: 504px;
     width: 56px;
     text-align: center;
     font-size: 12px;
@@ -500,10 +520,10 @@
     </div>
 
     <!-- Particle simulation canvas (inside cylinder) -->
-    <canvas id="particle-canvas" width="162" height="266"></canvas>
+    <canvas id="particle-canvas" width="162" height="206"></canvas>
 
-    <!-- Main SVG Scene (650 x 500) -->
-    <svg id="scene-svg" viewBox="0 0 650 500" xmlns="http://www.w3.org/2000/svg">
+    <!-- Main SVG Scene (650 x 580) -->
+    <svg id="scene-svg" viewBox="0 0 650 580" xmlns="http://www.w3.org/2000/svg">
       <defs>
         <!-- Metal / Pipe gradients -->
         <linearGradient id="metalH" x1="0" y1="0" x2="1" y2="0">
@@ -543,6 +563,20 @@
           <stop offset="76%" stop-color="#7a878a"/>
           <stop offset="100%" stop-color="#384042"/>
         </linearGradient>
+        <linearGradient id="weightDarkGrad" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#2c353d"/>
+          <stop offset="24%" stop-color="#5a6975"/>
+          <stop offset="50%" stop-color="#7b8d9c"/>
+          <stop offset="78%" stop-color="#424f59"/>
+          <stop offset="100%" stop-color="#222930"/>
+        </linearGradient>
+        <linearGradient id="weightBrassGrad" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#755a1c"/>
+          <stop offset="26%" stop-color="#c9a449"/>
+          <stop offset="52%" stop-color="#ebd07f"/>
+          <stop offset="78%" stop-color="#9e7b2c"/>
+          <stop offset="100%" stop-color="#594312"/>
+        </linearGradient>
         <linearGradient id="tankAGrad" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stop-color="#f2ee30"/>
           <stop offset="30%" stop-color="#d2d200"/>
@@ -577,47 +611,50 @@
           <stop offset="100%" stop-color="#2c3a3d"/>
         </linearGradient>
         <clipPath id="underCylClip">
-          <rect x="125" y="405" width="205" height="95"/>
+          <rect x="125" y="509" width="205" height="71"/>
+        </clipPath>
+        <clipPath id="pistonRodClip">
+          <rect x="130" y="284" width="186" height="228"/>
         </clipPath>
       </defs>
 
       <!-- Lab Bench / Table Surface -->
-      <rect x="0" y="408" width="650" height="92" fill="url(#tableGrad)"/>
-      <line x1="0" y1="408" x2="650" y2="408" stroke="#9ab2b5" stroke-width="2" opacity="0.6"/>
+      <rect x="0" y="512" width="650" height="68" fill="url(#tableGrad)"/>
+      <line x1="0" y1="512" x2="650" y2="512" stroke="#9ab2b5" stroke-width="2" opacity="0.6"/>
 
       <!-- Connecting Pipes: Cylinder -> Pressure Gauge -> Release Valve -> Pump -> Tanks -->
       <!-- Main lower horizontal manifold pipe -->
-      <rect x="304" y="381" width="160" height="10" rx="2" fill="url(#metalV)" stroke="#334042" stroke-width="1"/>
+      <rect x="304" y="485" width="160" height="10" rx="2" fill="url(#metalV)" stroke="#334042" stroke-width="1"/>
       <!-- Vertical pipe up to Pressure Gauge -->
-      <rect x="334" y="352" width="10" height="32" fill="url(#metalH)" stroke="#334042" stroke-width="1"/>
+      <rect x="334" y="456" width="10" height="32" fill="url(#metalH)" stroke="#334042" stroke-width="1"/>
       <!-- Pipe from Pump to Tanks -->
-      <path d="M 465 390 L 520 390 L 520 374 L 542 374" fill="none" stroke="#425154" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M 465 390 L 520 390 L 520 374 L 542 374" fill="none" stroke="#b5c4c7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M 520 390 L 520 412 L 542 412" fill="none" stroke="#425154" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M 520 390 L 520 412 L 542 412" fill="none" stroke="#b5c4c7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M 465 494 L 520 494 L 520 478 L 542 478" fill="none" stroke="#425154" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M 465 494 L 520 494 L 520 478 L 542 478" fill="none" stroke="#b5c4c7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M 520 494 L 520 516 L 542 516" fill="none" stroke="#425154" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M 520 494 L 520 516 L 542 516" fill="none" stroke="#b5c4c7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
 
-      <!-- Cylinder Stand / Support Frame -->
-      <rect x="132" y="400" width="182" height="12" rx="3" fill="url(#metalH)" stroke="#2c383a" stroke-width="1.2"/>
-      <rect x="142" y="410" width="14" height="82" fill="url(#metalH)" stroke="#2c383a" stroke-width="1"/>
-      <rect x="290" y="410" width="14" height="82" fill="url(#metalH)" stroke="#2c383a" stroke-width="1"/>
+      <!-- Cylinder Stand / Support Frame (shorter legs -> taller cylinder) -->
+      <rect x="132" y="504" width="182" height="12" rx="3" fill="url(#metalH)" stroke="#2c383a" stroke-width="1.2"/>
+      <rect x="142" y="514" width="14" height="60" fill="url(#metalH)" stroke="#2c383a" stroke-width="1"/>
+      <rect x="290" y="514" width="14" height="60" fill="url(#metalH)" stroke="#2c383a" stroke-width="1"/>
 
       <!-- Heater (Flame / Bunsen Burner) & Cooler (Ice Bath) clipped under cylinder -->
       <g clip-path="url(#underCylClip)">
-        <!-- Burner / Flame Group (y=600 hidden, y=466 active) -->
-        <g id="flame-group" transform="translate(0, 600)">
+        <!-- Burner / Flame Group (y=680 hidden, y=560 active) -->
+        <g id="flame-group" transform="translate(0, 680)">
           <!-- Animated Flame -->
           <g class="flame-flicker">
-            <path d="M 224 -56 C 242 -36, 246 -12, 224 0 C 202 -12, 206 -36, 224 -56 Z" fill="url(#flameOuter)"/>
-            <path d="M 224 -36 C 234 -22, 235 -8, 224 0 C 213 -8, 214 -22, 224 -36 Z" fill="url(#flameInner)"/>
+            <path d="M 224 -52 C 242 -34, 246 -12, 224 0 C 202 -12, 206 -34, 224 -52 Z" fill="url(#flameOuter)"/>
+            <path d="M 224 -34 C 234 -20, 235 -8, 224 0 C 213 -8, 214 -20, 224 -34 Z" fill="url(#flameInner)"/>
           </g>
           <!-- Burner nozzle -->
-          <rect x="212" y="-2" width="24" height="36" rx="2" fill="url(#metalH)" stroke="#2d383a" stroke-width="1.2"/>
-          <rect x="206" y="0" width="36" height="6" rx="2" fill="#4f5d60" stroke="#222a2c" stroke-width="1"/>
-          <rect x="196" y="32" width="56" height="10" rx="3" fill="url(#metalH)" stroke="#2d383a" stroke-width="1"/>
+          <rect x="212" y="-2" width="24" height="22" rx="2" fill="url(#metalH)" stroke="#2d383a" stroke-width="1.2"/>
+          <rect x="206" y="0" width="36" height="5" rx="2" fill="#4f5d60" stroke="#222a2c" stroke-width="1"/>
+          <rect x="196" y="16" width="56" height="8" rx="3" fill="url(#metalH)" stroke="#2d383a" stroke-width="1"/>
         </g>
 
-        <!-- Ice Bath Group (y=518 hidden, y=417 active) -->
-        <g id="ice-group" transform="translate(0, 518)">
+        <!-- Ice Bath Group (y=600 hidden, y=520 active) -->
+        <g id="ice-group" transform="translate(0, 600)">
           <!-- Cold mist glow -->
           <ellipse cx="223" cy="-2" rx="56" ry="11" fill="#d9f4ff" opacity="0.45"/>
           <!-- Ice cubes -->
@@ -626,59 +663,70 @@
           <rect x="222" y="-10" width="22" height="19" rx="3" transform="rotate(-7 233 0)" fill="url(#iceGrad)" stroke="#ffffff" stroke-width="1.2" opacity="0.92"/>
           <rect x="244" y="-7" width="22" height="17" rx="3" transform="rotate(14 255 1)" fill="url(#iceGrad)" stroke="#ffffff" stroke-width="1.2" opacity="0.9"/>
           <!-- Bucket -->
-          <path d="M 168 4 L 278 4 L 268 62 L 178 62 Z" fill="url(#metalH)" stroke="#2e3b3e" stroke-width="1.4"/>
+          <path d="M 168 4 L 278 4 L 268 58 L 178 58 Z" fill="url(#metalH)" stroke="#2e3b3e" stroke-width="1.4"/>
           <rect x="164" y="0" width="118" height="8" rx="3" fill="#9fb5ba" stroke="#2e3b3e" stroke-width="1.2"/>
         </g>
       </g>
 
       <!-- Cylinder Background (Interior Chamber) -->
-      <rect x="137" y="128" width="172" height="274" rx="4" fill="url(#cylBackGrad)" stroke="#233134" stroke-width="2"/>
+      <rect x="137" y="290" width="172" height="216" rx="4" fill="url(#cylBackGrad)" stroke="#233134" stroke-width="2"/>
       <!-- Volume Graduation Ticks inside back wall -->
       <g stroke="#ffffff" stroke-opacity="0.22" stroke-width="1">
-        <line x1="142" y1="158" x2="156" y2="158"/>
-        <line x1="142" y1="185" x2="152" y2="185"/>
-        <line x1="142" y1="212" x2="156" y2="212"/>
-        <line x1="142" y1="239" x2="152" y2="239"/>
-        <line x1="142" y1="266" x2="156" y2="266"/>
-        <line x1="142" y1="293" x2="152" y2="293"/>
-        <line x1="142" y1="320" x2="156" y2="320"/>
-        <line x1="142" y1="347" x2="152" y2="347"/>
-        <line x1="142" y1="374" x2="156" y2="374"/>
+        <line x1="142" y1="322" x2="156" y2="322"/>
+        <line x1="142" y1="342" x2="152" y2="342"/>
+        <line x1="142" y1="362" x2="156" y2="362"/>
+        <line x1="142" y1="382" x2="152" y2="382"/>
+        <line x1="142" y1="402" x2="156" y2="402"/>
+        <line x1="142" y1="422" x2="152" y2="422"/>
+        <line x1="142" y1="442" x2="156" y2="442"/>
+        <line x1="142" y1="462" x2="152" y2="462"/>
+        <line x1="142" y1="482" x2="156" y2="482"/>
       </g>
 
-      <!-- Movable Piston (translated dynamically to y = pistonY, default 139) -->
-      <g id="piston-group" transform="translate(223, 139)">
-        <!-- Piston rod extending upward -->
-        <rect x="-13" y="-420" width="26" height="408" fill="url(#metalH)" stroke="#2c3638" stroke-width="1.2"/>
-        <!-- Piston head -->
-        <rect x="-85" y="-14" width="170" height="16" rx="2" fill="url(#pistonHeadGrad)" stroke="#242e30" stroke-width="1.4"/>
-        <!-- Rubber O-ring seals -->
-        <rect x="-86" y="-10" width="172" height="3" fill="#222728"/>
-        <rect x="-86" y="-3" width="172" height="3" fill="#222728"/>
+      <!-- Movable Piston (always visible; translated dynamically to y = pistonY, default 302) -->
+      <g clip-path="url(#pistonRodClip)">
+        <g id="piston-group" transform="translate(223, 302)">
+          <!-- Internal portion of the rigid piston rod -->
+          <rect x="-11" y="-224" width="22" height="212" fill="url(#metalH)" stroke="#2c3638" stroke-width="1.2"/>
+          <!-- Piston head -->
+          <rect x="-85" y="-14" width="170" height="16" rx="2" fill="url(#pistonHeadGrad)" stroke="#242e30" stroke-width="1.4"/>
+          <!-- Rubber O-ring seals -->
+          <rect x="-86" y="-10" width="172" height="3" fill="#222728"/>
+          <rect x="-86" y="-3" width="172" height="3" fill="#222728"/>
+        </g>
       </g>
 
-      <!-- Locked Top Cap (shown when volume is locked) -->
-      <g id="topcap-group" transform="translate(223, 139)" visibility="hidden">
-        <rect x="-88" y="-16" width="176" height="18" rx="3" fill="url(#pistonHeadGrad)" stroke="#1e2729" stroke-width="1.5"/>
+      <!-- Lock Clamps Overlay (shown over the piston when volume is locked) -->
+      <g id="topcap-group" transform="translate(223, 302)" visibility="visible">
         <!-- Lock Clamps on both sides -->
         <rect x="-94" y="-20" width="14" height="24" rx="2" fill="#d4a62a" stroke="#5e4608" stroke-width="1.3"/>
         <rect x="80" y="-20" width="14" height="24" rx="2" fill="#d4a62a" stroke="#5e4608" stroke-width="1.3"/>
         <circle cx="-87" cy="-8" r="2.5" fill="#4a3806"/>
         <circle cx="87" cy="-8" r="2.5" fill="#4a3806"/>
-        <!-- Warning stripes / bolts -->
-        <rect x="-50" y="-12" width="100" height="10" rx="2" fill="#3a474a" stroke="#1e2729" stroke-width="1"/>
-        <text id="svg-locked-text" x="0" y="-4" text-anchor="middle" fill="#ffd966" font-size="9" font-weight="700" letter-spacing="0.8">נעול</text>
+        <!-- Lock badge on piston head -->
+        <rect x="-38" y="-12" width="76" height="11" rx="2" fill="#2a3538" fill-opacity="0.92" stroke="#d4a62a" stroke-width="1"/>
+        <text id="svg-locked-text" x="0" y="-3.5" text-anchor="middle" fill="#ffd966" font-size="8.5" font-weight="700" letter-spacing="0.6">נעול</text>
       </g>
 
       <!-- Cylinder Foreground Glass & Rim -->
-      <rect x="135" y="125" width="176" height="280" rx="4" fill="url(#cylGlassGrad)" stroke="#314145" stroke-width="3.5"/>
+      <rect x="135" y="288" width="176" height="221" rx="4" fill="url(#cylGlassGrad)" stroke="#314145" stroke-width="3.5"/>
       <!-- Top & bottom metallic collars -->
-      <rect x="130" y="121" width="186" height="8" rx="3" fill="url(#metalH)" stroke="#2b3638" stroke-width="1.2"/>
+      <rect x="130" y="284" width="186" height="8" rx="3" fill="url(#metalH)" stroke="#2b3638" stroke-width="1.2"/>
+      <!-- Piston rod guide bushing on top collar -->
+      <rect x="206" y="279" width="34" height="7" rx="2" fill="url(#metalH)" stroke="#2b3638" stroke-width="1.1"/>
+      <!-- Visible External Piston Arm & Weight Platform (TRUE 1:1 rigid rod movement!) -->
+      <rect id="ext-piston-arm" x="212" y="78" width="22" height="202" fill="url(#metalH)" stroke="#2c3638" stroke-width="1.2"/>
+      <g id="ext-weights-group" transform="translate(223, 78)">
+        <!-- Weight tray / platform -->
+        <rect x="-66" y="-4" width="132" height="6" rx="2" fill="url(#pistonHeadGrad)" stroke="#242e30" stroke-width="1.2"/>
+        <!-- Dynamic weights / lift arrows stacked outside above the tray -->
+        <g id="piston-weights"></g>
+      </g>
       <!-- Right side inlet port flange -->
-      <rect x="306" y="376" width="8" height="20" rx="2" fill="url(#metalV)" stroke="#2b3638" stroke-width="1"/>
+      <rect x="306" y="480" width="8" height="20" rx="2" fill="url(#metalV)" stroke="#2b3638" stroke-width="1"/>
 
       <!-- Thermometer on left wall of cylinder -->
-      <g id="thermometer" transform="translate(154, 245)">
+      <g id="thermometer" transform="translate(154, 344)">
         <!-- Glass tube -->
         <rect x="0" y="0" width="10" height="122" rx="5" fill="#e9f4f5" fill-opacity="0.88" stroke="#3c4f52" stroke-width="1.3"/>
         <!-- Scale ticks -->
@@ -698,7 +746,7 @@
       </g>
 
       <!-- Analog Pressure Gauge -->
-      <g id="pressure-gauge" transform="translate(339, 344)">
+      <g id="pressure-gauge" transform="translate(339, 448)">
         <!-- Outer brass/steel housing (half-circle dial) -->
         <path d="M -36 10 A 36 36 0 0 1 36 10 Z" fill="url(#metalH)" stroke="#2c3739" stroke-width="2"/>
         <path d="M -31 8 A 31 31 0 0 1 31 8 Z" fill="#f7faf9" stroke="#546669" stroke-width="1.2"/>
@@ -721,7 +769,7 @@
       </g>
 
       <!-- Release Valve (clickable) -->
-      <g id="release-valve" class="interactive" transform="translate(362, 390)">
+      <g id="release-valve" class="interactive" transform="translate(362, 494)">
         <title id="tip-valve">לחץ כדי לשחרר גז</title>
         <!-- Valve body -->
         <rect x="-8" y="-12" width="16" height="16" rx="2" fill="url(#metalH)" stroke="#2c3739" stroke-width="1.2"/>
@@ -737,7 +785,7 @@
       </g>
 
       <!-- Gas Pump (clickable) -->
-      <g id="pump-btn" class="interactive" transform="translate(462, 318)">
+      <g id="pump-btn" class="interactive" transform="translate(462, 422)">
         <title id="tip-pump">לחץ כדי לשאוב את הגזים הנבחרים למיכל</title>
         <!-- Pump base -->
         <rect x="-26" y="74" width="52" height="10" rx="3" fill="#323d40" stroke="#1b2224" stroke-width="1.2"/>
@@ -753,7 +801,7 @@
       </g>
 
       <!-- Gas Tank A (Yellow, horizontal cylinder, clickable toggle) -->
-      <g id="tank-a" class="interactive tank-selected" transform="translate(540, 355)">
+      <g id="tank-a" class="interactive tank-selected" transform="translate(540, 459)">
         <title id="tip-tank-a">בחירה / ביטול של גז A (קל / מהיר)</title>
         <!-- Selection highlight ring -->
         <rect class="tank-ring" x="1" y="-1" width="94" height="34" rx="14"/>
@@ -768,7 +816,7 @@
       </g>
 
       <!-- Gas Tank B (Red, horizontal cylinder, clickable toggle) -->
-      <g id="tank-b" class="interactive" transform="translate(540, 394)">
+      <g id="tank-b" class="interactive" transform="translate(540, 498)">
         <title id="tip-tank-b">בחירה / ביטול של גז B (כבד / איטי)</title>
         <!-- Selection highlight ring -->
         <rect class="tank-ring" x="1" y="-1" width="94" height="34" rx="14"/>
@@ -783,7 +831,7 @@
       </g>
 
       <!-- Heat Dial (Hold to Heat) -->
-      <g id="heat-dial" class="interactive" transform="translate(46, 458)">
+      <g id="heat-dial" class="interactive" transform="translate(46, 546)">
         <title id="tip-heat">לחץ או החזק לחימום (+5 K)</title>
         <circle cx="0" cy="0" r="22" fill="#4f595b" stroke="#222a2c" stroke-width="2"/>
         <circle cx="0" cy="0" r="17" fill="#6b7678" stroke="#8b9799" stroke-width="1"/>
@@ -795,7 +843,7 @@
       </g>
 
       <!-- Cool Dial (Hold to Cool) -->
-      <g id="cool-dial" class="interactive" transform="translate(105, 458)">
+      <g id="cool-dial" class="interactive" transform="translate(105, 546)">
         <title id="tip-cool">לחץ או החזק לקירור (-5 K)</title>
         <circle cx="0" cy="0" r="22" fill="#4f595b" stroke="#222a2c" stroke-width="2"/>
         <circle cx="0" cy="0" r="17" fill="#6b7678" stroke="#8b9799" stroke-width="1"/>
@@ -828,6 +876,21 @@
             <rect x="3" y="7" width="10" height="7" rx="1.5" fill="currentColor"/>
           </svg>
         </button>
+      </div>
+    </div>
+
+    <!-- External Pressure Readout & Controls -->
+    <div class="readout-card" id="ext-pressure-display">
+      <div class="readout-title" id="title-ext-pressure">לחץ חיצוני</div>
+      <div class="readout-value" id="txt-ext-pressure">1.00 atm</div>
+      <div class="vol-controls">
+        <button class="vol-btn" id="btn-ext-up" title="לחץ או החזק להגדלת הלחץ החיצוני (+0.1 atm)">
+          <svg width="11" height="11" viewBox="0 0 12 12"><path d="M6 2L11 9H1Z" fill="currentColor"/></svg>
+        </button>
+        <button class="vol-btn" id="btn-ext-down" title="לחץ או החזק להקטנת הלחץ החיצוני (-0.1 atm)">
+          <svg width="11" height="11" viewBox="0 0 12 12"><path d="M6 10L1 3H11Z" fill="currentColor"/></svg>
+        </button>
+        <button class="vol-btn ext-reset-btn" id="btn-ext-reset" title="החזר ללחץ אטמוספרי (1.00 atm)">1</button>
       </div>
     </div>
 
@@ -896,6 +959,7 @@
       optTempStep: 'קפיצה בטמפרטורה',
       volume: 'נפח',
       pressure: 'לחץ',
+      extPressure: 'לחץ חיצוני',
       temperature: 'טמפרטורה',
       rmsVel: 'מהירות RMS',
       avgKe: 'אנרגיה קינטית ממוצעת',
@@ -913,7 +977,11 @@
       tipCool: (s) => `לחץ או החזק לקירור (-${s} K/s)`,
       tipVolUp: (s) => `לחץ או החזק להגדלת הנפח (+${s} ליטר)`,
       tipVolDown: (s) => `לחץ או החזק להקטנת הנפח (-${s} ליטר)`,
-      tipVolLock: 'נעילת / שחרור נפח',
+      tipVolLockLocked: 'הבוכנה נעולה (נפח קבוע) — לחץ לשחרור הבוכנה (לחץ קבוע)',
+      tipVolLockUnlocked: 'הבוכנה חופשית (לחץ קבוע) — לחץ לנעילת הבוכנה (נפח קבוע)',
+      tipExtUp: 'לחץ או החזק להגדלת הלחץ החיצוני (+0.1 atm)',
+      tipExtDown: 'לחץ או החזק להקטנת הלחץ החיצוני (-0.1 atm)',
+      tipExtReset: 'איפוס ללחץ אטמוספרי (1.00 atm)',
     },
     ar: {
       dir: 'rtl',
@@ -929,6 +997,7 @@
       optTempStep: 'مقدار تغير درجة الحرارة',
       volume: 'الحجم',
       pressure: 'الضغط',
+      extPressure: 'الضغط الخارجي',
       temperature: 'درجة الحرارة',
       rmsVel: 'سرعة RMS',
       avgKe: 'معدل الطاقة الحركية',
@@ -946,7 +1015,11 @@
       tipCool: (s) => `انقر أو اضغط مع الاستمرار للتبريد (-${s} K/s)`,
       tipVolUp: (s) => `انقر أو اضغط مع الاستمرار لزيادة الحجم (+${s} لتر)`,
       tipVolDown: (s) => `انقر أو اضغط مع الاستمرار لتقليل الحجم (-${s} لتر)`,
-      tipVolLock: 'قفل / فتح الحجم',
+      tipVolLockLocked: 'المكبس مقفل (حجم ثابت) — انقر لتحرير المكبس (ضغط ثابت)',
+      tipVolLockUnlocked: 'المكبس حر (ضغط ثابت) — انقر لقفل المكبس (حجم ثابت)',
+      tipExtUp: 'انقر أو اضغط مع الاستمرار لزيادة الضغط الخارجي (+0.1 atm)',
+      tipExtDown: 'انقر أو اضغط مع الاستمرار لتقليل الضغط الخارجي (-0.1 atm)',
+      tipExtReset: 'إعادة إلى الضغط الجوي (1.00 atm)',
     },
     en: {
       dir: 'ltr',
@@ -962,6 +1035,7 @@
       optTempStep: 'Temperature step',
       volume: 'Volume',
       pressure: 'Pressure',
+      extPressure: 'External P',
       temperature: 'Temperature',
       rmsVel: 'RMS Vel',
       avgKe: 'Avg KE',
@@ -979,7 +1053,11 @@
       tipCool: (s) => `Click or hold to cool (-${s} K/s)`,
       tipVolUp: (s) => `Click or hold to increase volume (+${s} L)`,
       tipVolDown: (s) => `Click or hold to decrease volume (-${s} L)`,
-      tipVolLock: 'Lock / unlock volume',
+      tipVolLockLocked: 'Piston locked (fixed volume) — click to unlock piston (constant pressure)',
+      tipVolLockUnlocked: 'Piston unlocked (constant pressure) — click to lock piston (fixed volume)',
+      tipExtUp: 'Click or hold to increase external pressure (+0.1 atm)',
+      tipExtDown: 'Click or hold to decrease external pressure (-0.1 atm)',
+      tipExtReset: 'Reset to atmospheric pressure (1.00 atm)',
     },
   };
 
@@ -1080,13 +1158,18 @@
   const INITIAL_MOLES_A = 40;
   const RADIUS_A = 1.9;
   const RADIUS_B = 3.1;
-  const PISTON_MIN = 139;
-  const PISTON_MAX = 398;      // flush with cylinder floor (y=400) when volume is 0
+  const PISTON_MIN = 302;
+  const PISTON_MAX = 502;      // flush with cylinder floor (y=504) when volume is 0
+  const ROD_LENGTH = 224;      // rigid 1:1 piston rod length from piston head up to external weight tray
+  const BUSHING_Y = 280;       // top of cylinder guide bushing
   const VOL_MIN = 5;
   const VOL_MAX = 1000;
   const VOL_STEP = 5;
   const VOL_HOLD_DELAY_MS = 320;
   const VOL_HOLD_INTERVAL_MS = 100;
+  const EXT_PRES_MIN = 0.2;
+  const EXT_PRES_MAX = 10;
+  const EXT_PRES_STEP = 0.1;
   const INITIAL_TEMP = 298.15;
   const TEMP_MIN = 10;
   const TEMP_MAX = 600;
@@ -1096,18 +1179,19 @@
 
   // Canvas interior dimensions
   const CANVAS_W = 162;
-  const CANVAS_H = 266;
+  const CANVAS_H = 206;
   const SPAWN_X = 150;
-  const SPAWN_Y = 250;
+  const SPAWN_Y = 192;
 
   // --- Simulation State ---
   const state = {
     pressure: 1,
-    preLockPressure: 1,
+    extPressure: 1,
     volume: 1000,
     temp: INITIAL_TEMP,
-    volumeLocked: false,
+    pistonLocked: true, // true = piston locked/clamped (fixed V, manual V arrows active); false = free piston (moves to match extPressure)
     volumeChanging: false,
+    extPressureChanging: false,
     gasASelected: true,
     gasBSelected: false,
     heatHeld: false,
@@ -1163,6 +1247,9 @@
   const canvas = document.getElementById('particle-canvas');
   const ctx = canvas.getContext('2d');
   const elPiston = document.getElementById('piston-group');
+  const elExtPistonArm = document.getElementById('ext-piston-arm');
+  const elExtWeightsGroup = document.getElementById('ext-weights-group');
+  const elPistonWeights = document.getElementById('piston-weights');
   const elTopCap = document.getElementById('topcap-group');
   const elMercury = document.getElementById('therm-mercury');
   const elGaugeNeedle = document.getElementById('gauge-needle');
@@ -1178,6 +1265,7 @@
 
   const txtVolume = document.getElementById('txt-volume');
   const txtPressure = document.getElementById('txt-pressure');
+  const txtExtPressure = document.getElementById('txt-ext-pressure');
   const txtTemp = document.getElementById('txt-temp');
   const elTempDisplay = document.getElementById('temp-display');
   const elRmsA = document.getElementById('rms-a');
@@ -1189,6 +1277,9 @@
   const btnVolUp = document.getElementById('btn-vol-up');
   const btnVolDown = document.getElementById('btn-vol-down');
   const btnVolLock = document.getElementById('btn-vol-lock');
+  const btnExtUp = document.getElementById('btn-ext-up');
+  const btnExtDown = document.getElementById('btn-ext-down');
+  const btnExtReset = document.getElementById('btn-ext-reset');
   const btnReset = document.getElementById('btn-reset');
   const btnSound = document.getElementById('btn-sound');
   const btnOptions = document.getElementById('btn-options');
@@ -1299,25 +1390,32 @@
     state.particles = next;
   }
 
-  // --- Ideal Gas Law Calculation (exact match to AS3 calculate()) ---
+  // --- Ideal Gas Law Calculation ---
   function calculate() {
     const { total } = getCounts();
     const n = total / PARTICLES_PER_MOL;
 
-    if (!state.volumeLocked && !state.volumeChanging) {
-      const targetPressure = state.pressure > 0 ? state.pressure : 1;
-      const v = (n * R * state.temp) / targetPressure;
-      if (v > VOL_MAX) {
-        state.volume = VOL_MAX;
-        state.pressure = (n * R * state.temp) / state.volume;
-      } else if (total === 0) {
+    if (!state.pistonLocked) {
+      // Piston unlocked (free): slides until internal gas pressure equals external pressure (or hits a stop)
+      if (total === 0) {
         state.volume = 0;
         state.pressure = 0;
       } else {
-        state.volume = v;
-        state.pressure = targetPressure;
+        const pExt = Math.max(EXT_PRES_MIN, state.extPressure);
+        const vCalc = (n * R * state.temp) / pExt;
+        if (vCalc > VOL_MAX) {
+          state.volume = VOL_MAX;
+          state.pressure = (n * R * state.temp) / VOL_MAX;
+        } else if (vCalc < VOL_MIN) {
+          state.volume = VOL_MIN;
+          state.pressure = (n * R * state.temp) / VOL_MIN;
+        } else {
+          state.volume = vCalc;
+          state.pressure = pExt;
+        }
       }
     } else {
+      // Piston locked (default): volume stays where set (or manually adjusted), gas pressure responds
       state.pressure = state.volume > 0 ? (n * R * state.temp) / state.volume : 0;
     }
 
@@ -1326,7 +1424,7 @@
   }
 
   function updateDisplays() {
-    tweenTo('displayPressure', state.pressure, 0.5);
+    tweenTo('displayPressure', state.pressure, 0.45);
     const targetNeedle = (Math.min(state.pressure, 40) / 40) * 180;
     tweenTo('needleAngle', targetNeedle, 0.25);
 
@@ -1337,8 +1435,8 @@
     const mercY = 118 - mercHeight;
     elMercury.setAttribute('y', mercY.toFixed(1));
     elMercury.setAttribute('height', mercHeight.toFixed(1));
-    // Float temp readout smoothly near mercury top (stage y = 245 + mercY)
-    const readoutTop = Math.max(225, Math.min(358, 245 + mercY - 22));
+    // Float temp readout smoothly near mercury top (stage y = 344 + mercY)
+    const readoutTop = Math.max(320, Math.min(450, 344 + mercY - 22));
     elTempDisplay.style.top = `${readoutTop.toFixed(1)}px`;
 
     // Volume & Piston
@@ -1348,9 +1446,66 @@
       state.displayVolume = state.volume;
       tweenTo('pistonY', targetPistonY, 0.15);
     } else {
-      tweenTo('pistonY', targetPistonY, 0.9);
-      tweenTo('displayVolume', state.volume, 0.9);
+      const dur = state.extPressureChanging ? 0.18 : 0.8;
+      tweenTo('pistonY', targetPistonY, dur);
+      tweenTo('displayVolume', state.volume, dur);
     }
+    txtExtPressure.textContent = `${state.extPressure.toFixed(2)} atm`;
+    renderPistonWeights();
+  }
+
+  function renderPistonWeights() {
+    const extra = Math.round((state.extPressure - 1) * 10) / 10;
+    if (Math.abs(extra) < 0.01) {
+      elPistonWeights.innerHTML = '';
+      return;
+    }
+
+    let html = '';
+    if (extra > 0) {
+      // Stack lab weights OUTSIDE on top of the external weight platform (y = -4 going upward)
+      let remTenths = Math.round(extra * 10);
+      let y = -4;
+
+      // 1.0 atm heavy dark-steel plates
+      const ones = Math.floor(remTenths / 10);
+      remTenths %= 10;
+      for (let i = 0; i < ones; i++) {
+        const h = 4.0;
+        const w = 118;
+        y -= h;
+        html += `<rect x="${-w / 2}" y="${y.toFixed(1)}" width="${w}" height="${h}" rx="1.2" fill="url(#weightDarkGrad)" stroke="#1a2126" stroke-width="0.85"/>`;
+        html += `<line x1="${-w / 2 + 4}" y1="${(y + 1.0).toFixed(1)}" x2="${w / 2 - 4}" y2="${(y + 1.0).toFixed(1)}" stroke="#ffffff" stroke-opacity="0.22" stroke-width="0.75"/>`;
+      }
+
+      // 0.5 atm medium brass plate
+      if (remTenths >= 5) {
+        const h = 3.2;
+        const w = 96;
+        y -= h;
+        remTenths -= 5;
+        html += `<rect x="${-w / 2}" y="${y.toFixed(1)}" width="${w}" height="${h}" rx="1" fill="url(#weightBrassGrad)" stroke="#47360d" stroke-width="0.75"/>`;
+      }
+
+      // 0.1 atm thin brass shims
+      for (let i = 0; i < remTenths; i++) {
+        const h = 2.0;
+        const w = 74;
+        y -= h;
+        html += `<rect x="${-w / 2}" y="${y.toFixed(1)}" width="${w}" height="${h}" rx="0.6" fill="url(#weightBrassGrad)" stroke="#47360d" stroke-width="0.6"/>`;
+      }
+    } else {
+      // Reduced external pressure (< 1 atm): upward lift arrows outside above the platform
+      const strength = Math.min(1, Math.abs(extra) / 0.8);
+      const opacity = (0.4 + strength * 0.55).toFixed(2);
+      const arrowH = 14 + strength * 14;
+      const topY = -8 - arrowH;
+      for (const x of [-40, 40]) {
+        html += `<line x1="${x}" y1="-8" x2="${x}" y2="${(topY + 6).toFixed(1)}" stroke="#9be0ff" stroke-width="3" stroke-linecap="round" opacity="${opacity}"/>`;
+        html += `<polygon points="${x},${topY.toFixed(1)} ${x - 6},${(topY + 8).toFixed(1)} ${x + 6},${(topY + 8).toFixed(1)}" fill="#9be0ff" opacity="${opacity}"/>`;
+      }
+    }
+    elPistonWeights.innerHTML = html;
   }
 
   function volumeToPistonY(vol) {
@@ -1399,6 +1554,7 @@
 
     document.getElementById('title-volume').textContent = t.volume;
     document.getElementById('title-pressure').textContent = t.pressure;
+    document.getElementById('title-ext-pressure').textContent = t.extPressure;
     document.getElementById('title-temp').textContent = t.temperature;
     document.getElementById('title-rms').textContent = t.rmsVel;
     document.getElementById('title-ke').textContent = t.avgKe;
@@ -1418,7 +1574,10 @@
     document.getElementById('tip-pump').textContent = t.tipPump;
     document.getElementById('tip-valve').textContent = t.tipValve;
     updateStepTooltips();
-    btnVolLock.title = t.tipVolLock;
+    updateLockTooltip();
+    btnExtUp.title = t.tipExtUp;
+    btnExtDown.title = t.tipExtDown;
+    btnExtReset.title = t.tipExtReset;
 
     elMolesBadge.dir = t.dir;
     document.querySelectorAll('.readout-title, .stat-title').forEach(el => {
@@ -1437,6 +1596,11 @@
     document.getElementById('tip-cool').textContent = t.tipCool(state.tempStep);
     btnVolUp.title = t.tipVolUp(state.volumeStep);
     btnVolDown.title = t.tipVolDown(state.volumeStep);
+  }
+
+  function updateLockTooltip() {
+    const t = I18N[currentLang];
+    btnVolLock.title = state.pistonLocked ? t.tipVolLockLocked : t.tipVolLockUnlocked;
   }
 
   function setVolumeStep(val) {
@@ -1562,7 +1726,6 @@
     if (state.gasASelected) createParticles('A', MOLES_PER_ACTION * PARTICLES_PER_MOL, 1.0);
     if (state.gasBSelected) createParticles('B', MOLES_PER_ACTION * PARTICLES_PER_MOL, 0.8);
     if (state.gasASelected || state.gasBSelected) {
-      if (state.pressure === 0 && !state.volumeLocked) state.pressure = 1;
       calculate();
     }
   });
@@ -1580,23 +1743,29 @@
     calculate();
   });
 
-  // Volume Lock Toggle
-  btnVolLock.addEventListener('click', () => {
-    state.volumeLocked = !state.volumeLocked;
-    if (state.volumeLocked) {
-      stopVolRepeat();
-      state.preLockPressure = state.pressure > 0 ? state.pressure : 1;
-    }
-    btnVolLock.classList.toggle('locked', state.volumeLocked);
-    btnVolUp.classList.toggle('disabled', state.volumeLocked);
-    btnVolDown.classList.toggle('disabled', state.volumeLocked);
-    elTopCap.setAttribute('visibility', state.volumeLocked ? 'visible' : 'hidden');
-    elPiston.setAttribute('visibility', state.volumeLocked ? 'hidden' : 'visible');
-    playClickSound(state.volumeLocked ? 380 : 660);
-    if (!state.volumeLocked) {
-      state.pressure = state.preLockPressure > 0 ? state.preLockPressure : 1;
+  // Piston Lock Toggle:
+  // Locked (default) = fixed volume (manual Volume ↑/↓ active, gas pressure responds to V, T, n)
+  // Unlocked = free piston against extPressure (recalculates V immediately & responds to T, n, extPressure)
+  function setPistonLocked(locked, recalc = true) {
+    state.pistonLocked = locked;
+    stopVolRepeat();
+
+    btnVolLock.classList.toggle('locked', locked);
+    btnVolUp.classList.toggle('disabled', !locked);
+    btnVolDown.classList.toggle('disabled', !locked);
+
+    elTopCap.setAttribute('visibility', locked ? 'visible' : 'hidden');
+    elPiston.setAttribute('visibility', 'visible');
+    updateLockTooltip();
+
+    if (!locked && recalc) {
       calculate();
     }
+  }
+
+  btnVolLock.addEventListener('click', () => {
+    setPistonLocked(!state.pistonLocked);
+    playClickSound(state.pistonLocked ? 380 : 660);
   });
 
   // Hold-button helper (supports mouse + touch + global release)
@@ -1618,12 +1787,12 @@
     window.addEventListener('blur', end);
   }
 
-  // Volume Up / Down (single click = +-5 L; hold = continuous +-5 L stepping)
+  // Volume Up / Down (active when piston is locked: single click = +-volumeStep; hold = continuous stepping)
   let volHoldDelayId = null;
   let volRepeatId = null;
 
   function stepVolume(delta, withSound = true) {
-    if (state.volumeLocked) return;
+    if (!state.pistonLocked) return;
     const nextVol = Math.max(VOL_MIN, Math.min(VOL_MAX, state.volume + delta));
     if (Math.abs(nextVol - state.volume) < 0.0001) return;
     state.volume = nextVol;
@@ -1650,6 +1819,49 @@
   bindHoldButton(btnVolUp, () => startVolRepeat(1), stopVolRepeat);
   bindHoldButton(btnVolDown, () => startVolRepeat(-1), stopVolRepeat);
 
+  // External Pressure Up / Down / Reset (adjustable anytime; when piston is unlocked, V responds live)
+  let extHoldDelayId = null;
+  let extRepeatId = null;
+
+  function stepExtPressure(delta, withSound = true) {
+    const nextExt = Math.max(EXT_PRES_MIN, Math.min(EXT_PRES_MAX, Math.round((state.extPressure + delta) * 100) / 100));
+    if (Math.abs(nextExt - state.extPressure) < 0.0001) return;
+    state.extPressure = nextExt;
+    txtExtPressure.textContent = `${state.extPressure.toFixed(2)} atm`;
+    renderPistonWeights();
+    if (!state.pistonLocked) {
+      state.extPressureChanging = true;
+      calculate();
+      state.extPressureChanging = false;
+    }
+    if (withSound) playClickSound(delta > 0 ? 580 : 460);
+  }
+
+  function stopExtRepeat() {
+    if (extHoldDelayId) { clearTimeout(extHoldDelayId); extHoldDelayId = null; }
+    if (extRepeatId) { clearInterval(extRepeatId); extRepeatId = null; }
+  }
+
+  function startExtRepeat(sign) {
+    stopExtRepeat();
+    stepExtPressure(sign * EXT_PRES_STEP, true);
+    extHoldDelayId = setTimeout(() => {
+      extHoldDelayId = null;
+      extRepeatId = setInterval(() => stepExtPressure(sign * EXT_PRES_STEP, false), VOL_HOLD_INTERVAL_MS);
+    }, VOL_HOLD_DELAY_MS);
+  }
+
+  bindHoldButton(btnExtUp, () => startExtRepeat(1), stopExtRepeat);
+  bindHoldButton(btnExtDown, () => startExtRepeat(-1), stopExtRepeat);
+  btnExtReset.addEventListener('click', () => {
+    stopExtRepeat();
+    state.extPressure = 1;
+    txtExtPressure.textContent = '1.00 atm';
+    renderPistonWeights();
+    playClickSound(620);
+    if (!state.pistonLocked) calculate();
+  });
+
   // Heat / Cool Dials (immediate +-tempStep on click/press, repeating every 1s while held)
   let tempTimerId = null;
   function stepTemp() {
@@ -1674,14 +1886,14 @@
     () => {
       state.heatHeld = true;
       elHeatKnob.setAttribute('transform', 'rotate(0)');
-      tweenTo('flameY', 466, 0.45);
+      tweenTo('flameY', 560, 0.45);
       playClickSound(440);
       startTempTimer();
     },
     () => {
       state.heatHeld = false;
       elHeatKnob.setAttribute('transform', 'rotate(-90)');
-      tweenTo('flameY', 600, 0.45);
+      tweenTo('flameY', 680, 0.45);
       if (!state.coolHeld) stopTempTimer();
     }
   );
@@ -1691,14 +1903,14 @@
     () => {
       state.coolHeld = true;
       elCoolKnob.setAttribute('transform', 'rotate(0)');
-      tweenTo('iceY', 417, 0.45);
+      tweenTo('iceY', 520, 0.45);
       playClickSound(360);
       startTempTimer();
     },
     () => {
       state.coolHeld = false;
       elCoolKnob.setAttribute('transform', 'rotate(-90)');
-      tweenTo('iceY', 518, 0.45);
+      tweenTo('iceY', 600, 0.45);
       if (!state.heatHeld) stopTempTimer();
     }
   );
@@ -1713,26 +1925,27 @@
   function resetSimulator() {
     tweens.clear();
     stopVolRepeat();
+    stopExtRepeat();
     stopTempTimer();
     puffParticles = [];
     state.particles = [];
     state.pressure = 1;
-    state.preLockPressure = 1;
-    state.volume = 1000;
+    state.extPressure = 1;
     state.temp = INITIAL_TEMP;
-    state.volumeLocked = false;
+    state.volume = Math.min(VOL_MAX, (INITIAL_MOLES_A * R * state.temp) / state.pressure);
     state.volumeChanging = false;
+    state.extPressureChanging = false;
     state.gasASelected = true;
     state.gasBSelected = false;
     state.heatHeld = false;
     state.coolHeld = false;
     state.pistonY = PISTON_MIN;
-    state.flameY = 600;
-    state.iceY = 518;
+    state.flameY = 680;
+    state.iceY = 600;
     state.pumpAnim = 0;
     state.valveAnim = 0;
     state.displayPressure = 1;
-    state.displayVolume = 1000;
+    state.displayVolume = state.volume;
     state.needleAngle = 0;
 
     setVolumeStep(VOL_STEP);
@@ -1742,15 +1955,11 @@
 
     elTankA.classList.add('tank-selected');
     elTankB.classList.remove('tank-selected');
-    btnVolLock.classList.remove('locked');
-    btnVolUp.classList.remove('disabled');
-    btnVolDown.classList.remove('disabled');
-    elTopCap.setAttribute('visibility', 'hidden');
-    elPiston.setAttribute('visibility', 'visible');
     elHeatKnob.setAttribute('transform', 'rotate(-90)');
     elCoolKnob.setAttribute('transform', 'rotate(-90)');
 
     createParticles('A', INITIAL_MOLES_A * PARTICLES_PER_MOL, 1.0, true);
+    setPistonLocked(true, false);
     calculate();
     // Snap initial visual values immediately on reset
     state.displayPressure = state.pressure;
@@ -1776,6 +1985,11 @@
     // Update SVG transforms from current state
     elPiston.setAttribute('transform', `translate(223, ${state.pistonY.toFixed(2)})`);
     elTopCap.setAttribute('transform', `translate(223, ${state.pistonY.toFixed(2)})`);
+    // True 1:1 rigid piston rod: external weight tray moves exact pixel-for-pixel distance with piston
+    const trayY = state.pistonY - ROD_LENGTH;
+    elExtPistonArm.setAttribute('y', trayY.toFixed(2));
+    elExtPistonArm.setAttribute('height', Math.max(2, BUSHING_Y - trayY).toFixed(2));
+    elExtWeightsGroup.setAttribute('transform', `translate(223, ${trayY.toFixed(2)})`);
     elFlame.setAttribute('transform', `translate(0, ${state.flameY.toFixed(1)})`);
     elIce.setAttribute('transform', `translate(0, ${state.iceY.toFixed(1)})`);
     elGaugeNeedle.setAttribute('transform', `translate(0, 7) rotate(${state.needleAngle.toFixed(1)})`);
