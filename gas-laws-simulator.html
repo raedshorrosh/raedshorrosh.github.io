@@ -43,79 +43,286 @@
     overflow: hidden;
   }
 
-  /* Subtle top-left utility controls */
+  /* Subtle top-left utility controls (2 neat rows to stay clear of RMS card & piston weights) */
   .utility-bar {
     position: absolute;
     top: 10px;
     left: 12px;
     z-index: 50;
     display: flex;
-    align-items: center;
-    gap: 6px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
     direction: ltr;
   }
+  .utility-row {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
   .util-btn {
-    background: rgba(27, 84, 91, 0.82);
-    color: #e8f5f6;
-    border: 1px solid rgba(255, 255, 255, 0.22);
-    border-radius: 4px;
-    padding: 4px 9px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: linear-gradient(180deg, rgba(31, 95, 104, 0.88) 0%, rgba(20, 66, 73, 0.92) 100%);
+    color: #eaf7f8;
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    border-radius: 7px;
+    padding: 4.5px 9px;
     font-size: 11px;
     font-weight: 600;
     cursor: pointer;
-    letter-spacing: 0.2px;
-    transition: background 0.15s, transform 0.1s;
+    letter-spacing: 0.15px;
+    box-shadow: 0 2px 7px rgba(0, 0, 0, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    transition: background 0.16s, border-color 0.16s, box-shadow 0.16s, transform 0.1s;
     font-family: inherit;
   }
-  .util-btn:hover { background: rgba(34, 108, 117, 0.95); }
+  .util-btn svg {
+    width: 12px;
+    height: 12px;
+    flex-shrink: 0;
+    opacity: 0.9;
+  }
+  .util-btn:hover {
+    background: linear-gradient(180deg, rgba(42, 124, 134, 0.95) 0%, rgba(27, 86, 94, 0.96) 100%);
+    border-color: rgba(255, 255, 255, 0.42);
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  }
   .util-btn:active { transform: translateY(1px); }
 
   .lang-switcher {
     display: inline-flex;
-    background: rgba(15, 48, 52, 0.78);
-    border: 1px solid rgba(255, 255, 255, 0.22);
-    border-radius: 4px;
-    overflow: hidden;
+    background: rgba(13, 42, 47, 0.84);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    border-radius: 7px;
+    padding: 2px;
+    gap: 2px;
+    box-shadow: 0 2px 7px rgba(0, 0, 0, 0.26), inset 0 1px 2px rgba(0, 0, 0, 0.25);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
   }
   .lang-btn {
     background: transparent;
-    color: #cfe6e8;
+    color: #c2dfe2;
     border: none;
-    padding: 4px 7px;
+    border-radius: 5px;
+    padding: 3px 7px;
     font-size: 11px;
     font-weight: 600;
     cursor: pointer;
-    transition: background 0.15s, color 0.15s;
+    transition: background 0.15s, color 0.15s, box-shadow 0.15s;
     font-family: inherit;
   }
   .lang-btn:hover { background: rgba(255, 255, 255, 0.12); color: #ffffff; }
   .lang-btn.active {
-    background: #2b828c;
+    background: linear-gradient(180deg, #359aa6 0%, #24747e 100%);
     color: #ffffff;
-    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.28);
   }
   .util-btn.active {
-    background: #2b828c;
-    border-color: rgba(255, 255, 255, 0.45);
+    background: linear-gradient(180deg, #369da9 0%, #23747e 100%);
+    border-color: rgba(155, 240, 250, 0.7);
     color: #ffffff;
+    box-shadow: 0 0 10px rgba(0, 224, 245, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.3);
   }
 
   /* Options Popover Panel */
+  @keyframes popIn {
+    from { opacity: 0; transform: translateY(-4px) scale(0.98); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
   #options-panel {
     position: absolute;
-    top: 38px;
+    top: 68px;
     left: 12px;
     z-index: 60;
-    width: 248px;
+    width: 256px;
     display: none;
-    background: linear-gradient(180deg, rgba(33, 102, 110, 0.97) 0%, rgba(22, 68, 74, 0.98) 100%);
-    border: 1.5px solid rgba(255, 255, 255, 0.3);
-    border-radius: 6px;
-    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.18);
-    padding: 9px 10px 10px;
+    background: linear-gradient(180deg, rgba(28, 88, 96, 0.96) 0%, rgba(17, 54, 60, 0.98) 100%);
+    border: 1.5px solid rgba(185, 235, 242, 0.36);
+    border-radius: 9px;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    padding: 10px 11px 11px;
     color: #ffffff;
   }
-  #options-panel.open { display: block; }
+  #options-panel.open {
+    display: block;
+    animation: popIn 0.16s ease-out;
+  }
+
+  /* Collapsible Data Table & Live Graph Panel (fits right side without blocking any controls) */
+  #data-panel {
+    position: absolute;
+    top: 104px;
+    right: 10px;
+    z-index: 55;
+    width: 312px;
+    height: 252px;
+    display: none;
+    flex-direction: column;
+    background: linear-gradient(180deg, rgba(25, 78, 86, 0.96) 0%, rgba(16, 52, 58, 0.97) 100%);
+    border: 1.5px solid rgba(255, 255, 255, 0.3);
+    border-radius: 6px;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    padding: 7px 8px 7px;
+    color: #ffffff;
+  }
+  #data-panel.open { display: flex; }
+  .data-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+    margin-bottom: 6px;
+    direction: ltr;
+  }
+  .data-tabs {
+    display: inline-flex;
+    background: rgba(10, 34, 38, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .data-tab {
+    background: transparent;
+    color: #cfe6e8;
+    border: none;
+    padding: 3px 8px;
+    font-size: 10.5px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .data-tab.active {
+    background: #2b828c;
+    color: #ffffff;
+  }
+  .data-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .data-btn {
+    background: rgba(43, 130, 140, 0.85);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 4px;
+    padding: 3px 7px;
+    font-size: 10.5px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    transition: filter 0.12s, transform 0.08s;
+  }
+  .data-btn:hover { filter: brightness(1.15); }
+  .data-btn:active { transform: translateY(1px); }
+  .data-btn.record-btn {
+    background: linear-gradient(180deg, #2ca36b 0%, #1e7a4e 100%);
+    border-color: rgba(190, 255, 220, 0.45);
+  }
+  .data-btn.ghost-btn {
+    background: rgba(10, 34, 38, 0.45);
+    color: #d6eef0;
+  }
+  .graph-presets {
+    display: flex;
+    gap: 3px;
+    margin-bottom: 5px;
+    direction: ltr;
+  }
+  .preset-btn {
+    flex: 1;
+    background: rgba(10, 34, 38, 0.5);
+    color: #c5e2e5;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 3px;
+    padding: 2.5px 2px;
+    font-size: 10px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    white-space: nowrap;
+  }
+  .preset-btn.active {
+    background: #2b828c;
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.5);
+  }
+  .data-view {
+    flex: 1;
+    min-height: 0;
+    position: relative;
+    display: none;
+  }
+  .data-view.active { display: flex; flex-direction: column; }
+  #graph-canvas {
+    width: 294px;
+    height: 176px;
+    background: rgba(8, 26, 30, 0.65);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 4px;
+    display: block;
+  }
+  .graph-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 9.5px;
+    color: #b7dce0;
+    margin-top: 3px;
+    direction: ltr;
+  }
+  .table-wrap {
+    flex: 1;
+    overflow-y: auto;
+    background: rgba(8, 26, 30, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 4px;
+    direction: ltr;
+  }
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 10px;
+    font-variant-numeric: tabular-nums;
+    color: #e6f4f5;
+  }
+  .data-table th {
+    position: sticky;
+    top: 0;
+    background: #184950;
+    color: #bfe4e8;
+    font-weight: 700;
+    padding: 4px 3px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+    text-align: center;
+  }
+  .data-table td {
+    padding: 3px 3px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    text-align: center;
+  }
+  .data-table tr:hover td { background: rgba(255, 255, 255, 0.06); }
+  .row-del-btn {
+    background: transparent;
+    border: none;
+    color: #ff9c8a;
+    cursor: pointer;
+    font-size: 11px;
+    padding: 0 3px;
+    line-height: 1;
+  }
+  .row-del-btn:hover { color: #ff5436; }
+  .table-empty {
+    padding: 28px 12px;
+    text-align: center;
+    font-size: 11px;
+    color: #9dc5ca;
+  }
   .opt-group + .opt-group {
     margin-top: 9px;
     padding-top: 8px;
@@ -313,6 +520,13 @@
     box-shadow: 0 0 8px rgba(255, 255, 204, 0.85);
     border-color: #fff6c2;
   }
+  @keyframes lockPulse {
+    0%, 100% { transform: scale(1); box-shadow: 0 0 8px rgba(255, 255, 204, 0.85); }
+    50% { transform: scale(1.22); box-shadow: 0 0 16px rgba(255, 235, 120, 1); }
+  }
+  .vol-btn.pulse-hint {
+    animation: lockPulse 0.45s ease-in-out 2;
+  }
 
   /* Pressure Readout */
   #pressure-display {
@@ -341,12 +555,21 @@
     letter-spacing: 0;
   }
 
-  /* Temperature Readout (moves with mercury) */
+  /* Temperature Readout (moves with mercury, stays below Volume card) */
   #temp-display {
     left: 24px;
-    top: 380px;
+    top: 398px;
     width: 98px;
     transition: top 0.06s linear;
+  }
+  .readout-sub {
+    font-size: 10.5px;
+    font-weight: 600;
+    color: #b7dce0;
+    margin: -2px 6px 4px;
+    direction: ltr;
+    unicode-bidi: isolate;
+    font-variant-numeric: tabular-nums;
   }
 
   /* Stat Readouts (RMS Vel & Avg KE) */
@@ -473,14 +696,81 @@
   <div id="stage" dir="ltr">
     <!-- Utility buttons & Language Switcher -->
     <div class="utility-bar">
-      <div class="lang-switcher" role="group" aria-label="Language">
-        <button class="lang-btn active" data-lang="he">עברית</button>
-        <button class="lang-btn" data-lang="ar">العربية</button>
-        <button class="lang-btn" data-lang="en">EN</button>
+      <div class="utility-row">
+        <div class="lang-switcher" role="group" aria-label="Language">
+          <button class="lang-btn active" data-lang="he">עברית</button>
+          <button class="lang-btn" data-lang="ar">العربية</button>
+          <button class="lang-btn" data-lang="en">EN</button>
+        </div>
+        <button class="util-btn" id="btn-reset" title="איפוס הסימולטור למצב ההתחלתי">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 8a5.5 5.5 0 1 1 1.3 3.6"/><path d="M2.5 4.2v3.8h3.8"/></svg>
+          <span class="btn-label" id="lbl-reset">איפוס</span>
+        </button>
+        <button class="util-btn" id="btn-sound" title="הפעלה / השתקת צלילים">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6.2h2.6L9 3.4v9.2L5.6 9.8H3z" fill="currentColor"/><path d="M11.4 5.5a3.5 3.5 0 0 1 0 5"/><path d="M13.3 3.8a6 6 0 0 1 0 8.4"/></svg>
+          <span class="btn-label" id="lbl-sound">צליל: פעיל</span>
+        </button>
       </div>
-      <button class="util-btn" id="btn-reset" title="איפוס הסימולטור למצב ההתחלתי">איפוס</button>
-      <button class="util-btn" id="btn-sound" title="הפעלה / השתקת צלילים">צליל: פעיל</button>
-      <button class="util-btn" id="btn-options" title="שינוי קפיצות נפח וטמפרטורה">אפשרויות</button>
+      <div class="utility-row">
+        <button class="util-btn" id="btn-options" title="שינוי קפיצות נפח וטמפרטורה">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><line x1="2.5" y1="4.5" x2="13.5" y2="4.5"/><circle cx="6" cy="4.5" r="1.7" fill="#1b545b"/><line x1="2.5" y1="11.5" x2="13.5" y2="11.5"/><circle cx="10.5" cy="11.5" r="1.7" fill="#1b545b"/></svg>
+          <span class="btn-label" id="lbl-options">אפשרויות</span>
+        </button>
+        <button class="util-btn" id="btn-data" title="טבלת מדידות וגרף חי">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 13h11"/><path d="M2.5 3v10"/><path d="M4.5 10.5l2.8-3.2 2.4 1.6 3.3-4.2"/></svg>
+          <span class="btn-label" id="lbl-data">גרף ונתונים</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Collapsible Data Table & Live Graph Panel -->
+    <div id="data-panel" role="dialog" aria-label="Data and Graph">
+      <div class="data-topbar">
+        <div class="data-tabs">
+          <button type="button" class="data-tab active" data-tab="graph" id="tab-graph">גרף</button>
+          <button type="button" class="data-tab" data-tab="table" id="tab-table">טבלה</button>
+        </div>
+        <div class="data-actions">
+          <button type="button" class="data-btn record-btn" id="btn-record">+ מדוד</button>
+          <button type="button" class="data-btn ghost-btn" id="btn-clear-data">נקה</button>
+          <button type="button" class="data-btn ghost-btn" id="btn-export-csv" title="CSV">CSV</button>
+        </div>
+      </div>
+
+      <div class="data-view active" id="view-graph">
+        <div class="graph-presets">
+          <button type="button" class="preset-btn active" data-preset="PV">P–V</button>
+          <button type="button" class="preset-btn" data-preset="PinvV">P–1/V</button>
+          <button type="button" class="preset-btn" data-preset="VT">V–T</button>
+          <button type="button" class="preset-btn" data-preset="PT">P–T</button>
+          <button type="button" class="preset-btn" data-preset="Vn">V–n</button>
+        </div>
+        <canvas id="graph-canvas" width="588" height="352"></canvas>
+        <div class="graph-meta">
+          <span id="graph-count">0 pts</span>
+          <span id="graph-r2"></span>
+        </div>
+      </div>
+
+      <div class="data-view" id="view-table">
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>n</th>
+                <th>V (L)</th>
+                <th>T (K)</th>
+                <th>P (atm)</th>
+                <th>P·V</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="data-tbody"></tbody>
+          </table>
+          <div class="table-empty" id="table-empty">לחץ על "+ מדוד" כדי לשמור נקודת מדידה</div>
+        </div>
+      </div>
     </div>
 
     <!-- Options Popover (Volume & Temperature step controls) -->
@@ -812,12 +1102,13 @@
         <!-- Specular highlight -->
         <rect x="14" y="6" width="68" height="5" rx="2.5" fill="#ffffff" opacity="0.38"/>
         <!-- Label -->
-        <text id="svg-tank-a-text" x="50" y="21" text-anchor="middle" fill="#2b2b00" font-size="12" font-weight="700">גז A</text>
+        <text id="svg-tank-a-text" x="48" y="15" text-anchor="middle" fill="#2b2b00" font-size="11" font-weight="700">גז A</text>
+        <text x="48" y="25.5" text-anchor="middle" fill="#3b3b00" font-size="8.5" font-weight="600" direction="ltr">2 g/mol</text>
       </g>
 
       <!-- Gas Tank B (Red, horizontal cylinder, clickable toggle) -->
       <g id="tank-b" class="interactive" transform="translate(540, 498)">
-        <title id="tip-tank-b">בחירה / ביטול של גז B (כבד / איטי)</title>
+        <title id="tip-tank-b">בחירה / ביטול של גז B (28 גר׳/מול — כבד / איטי)</title>
         <!-- Selection highlight ring -->
         <rect class="tank-ring" x="1" y="-1" width="94" height="34" rx="14"/>
         <!-- Valve nozzle -->
@@ -827,7 +1118,8 @@
         <!-- Specular highlight -->
         <rect x="14" y="6" width="68" height="5" rx="2.5" fill="#ffffff" opacity="0.32"/>
         <!-- Label -->
-        <text id="svg-tank-b-text" x="50" y="21" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700">גז B</text>
+        <text id="svg-tank-b-text" x="48" y="15" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">גז B</text>
+        <text x="48" y="25.5" text-anchor="middle" fill="#ffe0d6" font-size="8.5" font-weight="600" direction="ltr">28 g/mol</text>
       </g>
 
       <!-- Heat Dial (Hold to Heat) -->
@@ -904,6 +1196,7 @@
     <div class="readout-card" id="temp-display">
       <div class="readout-title" id="title-temp">טמפרטורה</div>
       <div class="readout-value" id="txt-temp">298.15 K</div>
+      <div class="readout-sub" id="txt-temp-c">25.0 °C</div>
     </div>
 
     <!-- RMS Velocity Readout -->
@@ -955,6 +1248,17 @@
       soundTip: 'הפעלה / השתקת צלילים',
       options: 'אפשרויות',
       optionsTip: 'שינוי קפיצות נפח וטמפרטורה',
+      dataBtn: 'גרף ונתונים',
+      dataBtnTip: 'פתיחה / סגירה של טבלת מדידות וגרף חי',
+      tabGraph: 'גרף',
+      tabTable: 'טבלה',
+      record: '+ מדוד',
+      recordTip: 'שמירת המצב הנוכחי כנקודת מדידה',
+      clearData: 'נקה',
+      clearDataTip: 'מחיקת כל נקודות המדידה',
+      exportCsvTip: 'ייצוא הנתונים לקובץ CSV',
+      tableEmpty: 'לחץ על "+ מדוד" כדי לשמור נקודת מדידה',
+      ptsLabel: (n) => `${n} נקודות`,
       optVolStep: 'קפיצה בנפח',
       optTempStep: 'קפיצה בטמפרטורה',
       volume: 'נפח',
@@ -969,8 +1273,8 @@
       gasB: 'גז B',
       locked: 'נעול',
       molUnit: 'מול',
-      tipTankA: 'בחירה / ביטול של גז A (קל / מהיר)',
-      tipTankB: 'בחירה / ביטול של גז B (כבד / איטי)',
+      tipTankA: 'בחירה / ביטול של גז A (2 גר׳/מול — קל / מהיר)',
+      tipTankB: 'בחירה / ביטול של גז B (28 גר׳/מול — כבד / איטי)',
       tipPump: 'לחץ כדי לשאוב את הגזים הנבחרים למיכל',
       tipValve: 'לחץ כדי לשחרר גז',
       tipHeat: (s) => `לחץ או החזק לחימום (+${s} K/s)`,
@@ -993,6 +1297,17 @@
       soundTip: 'تشغيل / كتم الصوت',
       options: 'خيارات',
       optionsTip: 'تغيير مقدار تغير الحجم ودرجة الحرارة',
+      dataBtn: 'البيانات والرسم',
+      dataBtnTip: 'فتح / إغلاق جدول القياسات والرسم البياني المباشر',
+      tabGraph: 'رسم بياني',
+      tabTable: 'جدول',
+      record: '+ سجّل',
+      recordTip: 'حفظ الحالة الحالية كنقطة قياس',
+      clearData: 'مسح',
+      clearDataTip: 'مسح جميع نقاط القياس',
+      exportCsvTip: 'تصدير البيانات إلى ملف CSV',
+      tableEmpty: 'انقر على "+ سجّل" لحفظ نقطة قياس',
+      ptsLabel: (n) => `${n} نقاط`,
       optVolStep: 'مقدار تغير الحجم',
       optTempStep: 'مقدار تغير درجة الحرارة',
       volume: 'الحجم',
@@ -1007,8 +1322,8 @@
       gasB: 'غاز B',
       locked: 'مقفل',
       molUnit: 'مول',
-      tipTankA: 'تحديد / إلغاء غاز A (خفيف / سريع)',
-      tipTankB: 'تحديد / إلغاء غاز B (ثقيل / بطيء)',
+      tipTankA: 'تحديد / إلغاء غاز A (2 جم/مول — خفيف / سريع)',
+      tipTankB: 'تحديد / إلغاء غاز B (28 جم/مول — ثقيل / بطيء)',
       tipPump: 'انقر لضخ الغازات المحددة في الأسطوانة',
       tipValve: 'انقر لتحرير الغاز',
       tipHeat: (s) => `انقر أو اضغط مع الاستمرار للتسخين (+${s} K/s)`,
@@ -1031,6 +1346,17 @@
       soundTip: 'Toggle sound effects',
       options: 'Options',
       optionsTip: 'Change volume and temperature step sizes',
+      dataBtn: 'Data & Graph',
+      dataBtnTip: 'Toggle data table and live graph',
+      tabGraph: 'Graph',
+      tabTable: 'Table',
+      record: '+ Record',
+      recordTip: 'Record current state as a data point',
+      clearData: 'Clear',
+      clearDataTip: 'Clear all recorded points',
+      exportCsvTip: 'Export data as CSV',
+      tableEmpty: 'Click "+ Record" to log a data point',
+      ptsLabel: (n) => `${n} pts`,
       optVolStep: 'Volume step',
       optTempStep: 'Temperature step',
       volume: 'Volume',
@@ -1045,8 +1371,8 @@
       gasB: 'Gas B',
       locked: 'LOCKED',
       molUnit: 'mol',
-      tipTankA: 'Toggle Gas A (Light / Fast)',
-      tipTankB: 'Toggle Gas B (Heavy / Slow)',
+      tipTankA: 'Toggle Gas A (2 g/mol — Light / Fast)',
+      tipTankB: 'Toggle Gas B (28 g/mol — Heavy / Slow)',
       tipPump: 'Click to pump selected gas(es) into cylinder',
       tipValve: 'Click to release gas',
       tipHeat: (s) => `Click or hold to heat (+${s} K/s)`,
@@ -1155,7 +1481,12 @@
   const R = 0.0821;            // L*atm / (mol*K)
   const PARTICLES_PER_MOL = 5; // visual atoms per mole
   const MOLES_PER_ACTION = 5;
+  const MAX_MOLES = 200;       // cap total moles to keep simulation crisp
   const INITIAL_MOLES_A = 40;
+  const MASS_A = 2;            // g/mol (matches RMS Vel = sqrt(3*R*T/M_A))
+  const MASS_B = 28;           // g/mol (matches RMS Vel = sqrt(3*R*T/M_B))
+  const SPEED_SCALE_A = 1.0;
+  const SPEED_SCALE_B = Math.sqrt(MASS_A / MASS_B); // ~0.267x (true sqrt(M_A/M_B) ratio)
   const RADIUS_A = 1.9;
   const RADIUS_B = 3.1;
   const PISTON_MIN = 302;
@@ -1267,6 +1598,7 @@
   const txtPressure = document.getElementById('txt-pressure');
   const txtExtPressure = document.getElementById('txt-ext-pressure');
   const txtTemp = document.getElementById('txt-temp');
+  const txtTempC = document.getElementById('txt-temp-c');
   const elTempDisplay = document.getElementById('temp-display');
   const elRmsA = document.getElementById('rms-a');
   const elRmsB = document.getElementById('rms-b');
@@ -1286,6 +1618,29 @@
   const elOptionsPanel = document.getElementById('options-panel');
   const inputVolStep = document.getElementById('input-vol-step');
   const inputTempStep = document.getElementById('input-temp-step');
+  const btnData = document.getElementById('btn-data');
+  const elDataPanel = document.getElementById('data-panel');
+  const btnRecord = document.getElementById('btn-record');
+  const btnClearData = document.getElementById('btn-clear-data');
+  const btnExportCsv = document.getElementById('btn-export-csv');
+  const graphCanvas = document.getElementById('graph-canvas');
+  const gCtx = graphCanvas.getContext('2d');
+  const elGraphCount = document.getElementById('graph-count');
+  const elGraphR2 = document.getElementById('graph-r2');
+  const elDataTbody = document.getElementById('data-tbody');
+  const elTableEmpty = document.getElementById('table-empty');
+
+  // --- Data Logging & Live Graph State ---
+  const GRAPH_PRESETS = {
+    PV:    { xKey: 'V',    yKey: 'P', xLabel: 'V (L)',       yLabel: 'P (atm)', linear: false },
+    PinvV: { xKey: 'invV', yKey: 'P', xLabel: '1/V (L⁻¹)',   yLabel: 'P (atm)', linear: true  },
+    VT:    { xKey: 'T',    yKey: 'V', xLabel: 'T (K)',       yLabel: 'V (L)',   linear: true  },
+    PT:    { xKey: 'T',    yKey: 'P', xLabel: 'T (K)',       yLabel: 'P (atm)', linear: true  },
+    Vn:    { xKey: 'n',    yKey: 'V', xLabel: 'n (mol)',     yLabel: 'V (L)',   linear: true  },
+  };
+  let recordedPoints = [];
+  let activeGraphPreset = 'PV';
+  let activeDataTab = 'graph';
 
   // --- Particle System ---
   function randRange(min, max) {
@@ -1325,7 +1680,7 @@
     const maxY = CANVAS_H - radius - 2;
     const minY = Math.min(state.boundsY + radius + 2, maxY);
     for (let i = 0; i < count; i++) {
-      const vel = speedScale * randRange(BASE_VELOCITY - 3, BASE_VELOCITY);
+      const vel = speedScale * randRange(BASE_VELOCITY * 0.55, BASE_VELOCITY * 1.15);
       let x, y, xVel, yVel;
       if (spread) {
         const angle = randRange(0, Math.PI * 2);
@@ -1334,8 +1689,10 @@
         x = randRange(radius + 2, CANVAS_W - radius - 2);
         y = randRange(minY, maxY);
       } else {
-        yVel = randRange(-4, 4);
-        xVel = -Math.sqrt(Math.abs(vel * vel - yVel * yVel)) || -1.5;
+        // Shoot leftward into the cylinder from the inlet with exact speed = vel
+        const angle = randRange(Math.PI * 0.65, Math.PI * 1.35);
+        xVel = Math.cos(angle) * vel;
+        yVel = Math.sin(angle) * vel;
         x = SPAWN_X;
         y = Math.max(minY, Math.min(maxY, SPAWN_Y + randRange(-8, 6)));
       }
@@ -1421,6 +1778,9 @@
 
     updateDisplays();
     updateKineticStats();
+    if (elDataPanel.classList.contains('open') && activeDataTab === 'graph') {
+      renderGraph();
+    }
   }
 
   function updateDisplays() {
@@ -1430,13 +1790,14 @@
 
     // Temperature & Mercury
     txtTemp.textContent = `${state.temp.toFixed(2)} K`;
+    txtTempC.textContent = `${(state.temp - 273.15).toFixed(1)} °C`;
     const tempRatio = state.temp / TEMP_MAX;
     const mercHeight = Math.max(2, tempRatio * 114);
     const mercY = 118 - mercHeight;
     elMercury.setAttribute('y', mercY.toFixed(1));
     elMercury.setAttribute('height', mercHeight.toFixed(1));
-    // Float temp readout smoothly near mercury top (stage y = 344 + mercY)
-    const readoutTop = Math.max(320, Math.min(450, 344 + mercY - 22));
+    // Float temp readout smoothly near mercury top while staying strictly below Volume card (y >= 378) and above dials (y <= 434)
+    const readoutTop = Math.max(378, Math.min(434, 344 + mercY - 22));
     elTempDisplay.style.top = `${readoutTop.toFixed(1)}px`;
 
     // Volume & Piston
@@ -1542,12 +1903,23 @@
     document.documentElement.dir = t.dir;
     document.title = t.pageTitle;
 
-    btnReset.textContent = t.reset;
+    document.getElementById('lbl-reset').textContent = t.reset;
     btnReset.title = t.resetTip;
-    btnSound.textContent = soundEnabled ? t.soundOn : t.soundOff;
+    document.getElementById('lbl-sound').textContent = soundEnabled ? t.soundOn : t.soundOff;
     btnSound.title = t.soundTip;
-    btnOptions.textContent = t.options;
+    document.getElementById('lbl-options').textContent = t.options;
     btnOptions.title = t.optionsTip;
+    document.getElementById('lbl-data').textContent = t.dataBtn;
+    btnData.title = t.dataBtnTip;
+    document.getElementById('tab-graph').textContent = t.tabGraph;
+    document.getElementById('tab-table').textContent = t.tabTable;
+    btnRecord.textContent = t.record;
+    btnRecord.title = t.recordTip;
+    btnClearData.textContent = t.clearData;
+    btnClearData.title = t.clearDataTip;
+    btnExportCsv.title = t.exportCsvTip;
+    elTableEmpty.textContent = t.tableEmpty;
+    elTableEmpty.dir = t.dir;
     document.getElementById('opt-vol-label').textContent = t.optVolStep;
     document.getElementById('opt-temp-label').textContent = t.optTempStep;
     elOptionsPanel.dir = t.dir;
@@ -1588,6 +1960,8 @@
     });
 
     updateKineticStats();
+    renderDataTable();
+    renderGraph();
   }
 
   function updateStepTooltips() {
@@ -1668,6 +2042,260 @@
     });
   });
 
+  // --- Data Table & Live Graph Logic ---
+  function getCurrentSnapshot() {
+    const { total } = getCounts();
+    const n = Math.round(total / PARTICLES_PER_MOL);
+    const V = Math.max(0.001, state.volume);
+    const T = state.temp;
+    const P = state.pressure;
+    return { n, V, T, P, invV: 1 / V, PV: P * V };
+  }
+
+  function renderDataTable() {
+    elTableEmpty.style.display = recordedPoints.length === 0 ? 'block' : 'none';
+    if (recordedPoints.length === 0) {
+      elDataTbody.innerHTML = '';
+      return;
+    }
+    elDataTbody.innerHTML = recordedPoints.map((pt, i) => `
+      <tr>
+        <td>${i + 1}</td>
+        <td>${pt.n}</td>
+        <td>${pt.V.toFixed(1)}</td>
+        <td>${pt.T.toFixed(1)}</td>
+        <td>${pt.P.toFixed(2)}</td>
+        <td>${pt.PV.toFixed(0)}</td>
+        <td><button type="button" class="row-del-btn" data-del-idx="${i}" title="×">×</button></td>
+      </tr>
+    `).join('');
+  }
+
+  function renderGraph() {
+    const W = graphCanvas.width;   // 588 (2x retina for 294px)
+    const H = graphCanvas.height;  // 352 (2x retina for 176px)
+    const padL = 72, padR = 20, padT = 18, padB = 46;
+    const plotW = W - padL - padR;
+    const plotH = H - padT - padB;
+    const preset = GRAPH_PRESETS[activeGraphPreset];
+    const live = getCurrentSnapshot();
+
+    gCtx.clearRect(0, 0, W, H);
+
+    // Gather x/y ranges including recorded points + current live state
+    const allPts = [...recordedPoints, live];
+    let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+    for (const pt of allPts) {
+      const xv = pt[preset.xKey];
+      const yv = pt[preset.yKey];
+      if (xv < minX) minX = xv;
+      if (xv > maxX) maxX = xv;
+      if (yv < minY) minY = yv;
+      if (yv > maxY) maxY = yv;
+    }
+    minX = Math.min(0, minX);
+    minY = Math.min(0, minY);
+    if (maxX <= minX) maxX = minX + 1;
+    if (maxY <= minY) maxY = minY + 1;
+    maxX *= 1.12;
+    maxY *= 1.15;
+
+    const toPx = (xv) => padL + ((xv - minX) / (maxX - minX)) * plotW;
+    const toPy = (yv) => padT + plotH - ((yv - minY) / (maxY - minY)) * plotH;
+
+    // Gridlines & ticks
+    gCtx.strokeStyle = 'rgba(255, 255, 255, 0.10)';
+    gCtx.lineWidth = 1;
+    gCtx.fillStyle = '#a7cfd4';
+    gCtx.font = '18px "Helvetica Neue", Helvetica, Arial, sans-serif';
+    const ticks = 4;
+    for (let i = 0; i <= ticks; i++) {
+      const f = i / ticks;
+      const y = padT + plotH - f * plotH;
+      const yVal = minY + f * (maxY - minY);
+      gCtx.beginPath(); gCtx.moveTo(padL, y); gCtx.lineTo(W - padR, y); gCtx.stroke();
+      gCtx.textAlign = 'right'; gCtx.textBaseline = 'middle';
+      gCtx.fillText(yVal >= 100 ? yVal.toFixed(0) : yVal.toFixed(1), padL - 8, y);
+
+      const x = padL + f * plotW;
+      const xVal = minX + f * (maxX - minX);
+      gCtx.beginPath(); gCtx.moveTo(x, padT); gCtx.lineTo(x, padT + plotH); gCtx.stroke();
+      gCtx.textAlign = 'center'; gCtx.textBaseline = 'top';
+      const xTxt = preset.xKey === 'invV' ? xVal.toFixed(4) : (xVal >= 100 ? xVal.toFixed(0) : xVal.toFixed(1));
+      gCtx.fillText(xTxt, x, padT + plotH + 6);
+    }
+
+    // Axes
+    gCtx.strokeStyle = 'rgba(255, 255, 255, 0.45)';
+    gCtx.lineWidth = 2;
+    gCtx.beginPath();
+    gCtx.moveTo(padL, padT);
+    gCtx.lineTo(padL, padT + plotH);
+    gCtx.lineTo(W - padR, padT + plotH);
+    gCtx.stroke();
+
+    // Axis labels
+    gCtx.fillStyle = '#dff3f5';
+    gCtx.font = 'bold 19px "Helvetica Neue", Helvetica, Arial, sans-serif';
+    gCtx.textAlign = 'center'; gCtx.textBaseline = 'bottom';
+    gCtx.fillText(preset.xLabel, padL + plotW / 2, H - 3);
+    gCtx.save();
+    gCtx.translate(18, padT + plotH / 2);
+    gCtx.rotate(-Math.PI / 2);
+    gCtx.textAlign = 'center'; gCtx.textBaseline = 'top';
+    gCtx.fillText(preset.yLabel, 0, -4);
+    gCtx.restore();
+
+    // Linear regression & R² when 2+ points on a linear plot
+    elGraphR2.textContent = '';
+    if (recordedPoints.length >= 2) {
+      const sorted = [...recordedPoints].sort((a, b) => a[preset.xKey] - b[preset.xKey]);
+      // Connecting line
+      gCtx.strokeStyle = 'rgba(0, 240, 255, 0.55)';
+      gCtx.lineWidth = 2.5;
+      gCtx.beginPath();
+      sorted.forEach((pt, idx) => {
+        const px = toPx(pt[preset.xKey]);
+        const py = toPy(pt[preset.yKey]);
+        if (idx === 0) gCtx.moveTo(px, py);
+        else gCtx.lineTo(px, py);
+      });
+      gCtx.stroke();
+
+      if (preset.linear) {
+        const nPts = recordedPoints.length;
+        let sx = 0, sy = 0, sxx = 0, sxy = 0, syy = 0;
+        for (const pt of recordedPoints) {
+          const x = pt[preset.xKey], y = pt[preset.yKey];
+          sx += x; sy += y; sxx += x * x; sxy += x * y; syy += y * y;
+        }
+        const denom = nPts * sxx - sx * sx;
+        if (Math.abs(denom) > 1e-12) {
+          const m = (nPts * sxy - sx * sy) / denom;
+          const b = (sy - m * sx) / nPts;
+          const ssTot = syy - (sy * sy) / nPts;
+          let ssRes = 0;
+          for (const pt of recordedPoints) {
+            const diff = pt[preset.yKey] - (m * pt[preset.xKey] + b);
+            ssRes += diff * diff;
+          }
+          const r2 = ssTot > 1e-12 ? Math.max(0, 1 - ssRes / ssTot) : 1;
+          elGraphR2.textContent = `R² = ${r2.toFixed(4)}`;
+
+          gCtx.save();
+          gCtx.setLineDash([7, 5]);
+          gCtx.strokeStyle = 'rgba(255, 224, 102, 0.7)';
+          gCtx.lineWidth = 2;
+          gCtx.beginPath();
+          gCtx.moveTo(toPx(minX), toPy(m * minX + b));
+          gCtx.lineTo(toPx(maxX), toPy(m * maxX + b));
+          gCtx.stroke();
+          gCtx.restore();
+        }
+      }
+    }
+
+    // Recorded points (cyan)
+    for (const pt of recordedPoints) {
+      const px = toPx(pt[preset.xKey]);
+      const py = toPy(pt[preset.yKey]);
+      gCtx.beginPath();
+      gCtx.arc(px, py, 6, 0, Math.PI * 2);
+      gCtx.fillStyle = '#00f0ff';
+      gCtx.fill();
+      gCtx.strokeStyle = '#082529';
+      gCtx.lineWidth = 2;
+      gCtx.stroke();
+    }
+
+    // Live current state marker (hollow yellow circle)
+    const lx = toPx(live[preset.xKey]);
+    const ly = toPy(live[preset.yKey]);
+    gCtx.beginPath();
+    gCtx.arc(lx, ly, 7.5, 0, Math.PI * 2);
+    gCtx.strokeStyle = '#fffa66';
+    gCtx.lineWidth = 2.5;
+    gCtx.stroke();
+
+    const t = I18N[currentLang];
+    elGraphCount.textContent = t.ptsLabel(recordedPoints.length);
+  }
+
+  btnData.addEventListener('click', () => {
+    const opening = !elDataPanel.classList.contains('open');
+    elDataPanel.classList.toggle('open', opening);
+    btnData.classList.toggle('active', opening);
+    playClickSound(opening ? 640 : 480);
+    if (opening) {
+      renderDataTable();
+      renderGraph();
+    }
+  });
+
+  document.querySelectorAll('.data-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      activeDataTab = tab.dataset.tab;
+      document.querySelectorAll('.data-tab').forEach(t => t.classList.toggle('active', t === tab));
+      document.getElementById('view-graph').classList.toggle('active', activeDataTab === 'graph');
+      document.getElementById('view-table').classList.toggle('active', activeDataTab === 'table');
+      playClickSound(580);
+      if (activeDataTab === 'graph') renderGraph();
+      else renderDataTable();
+    });
+  });
+
+  document.querySelectorAll('.preset-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      activeGraphPreset = btn.dataset.preset;
+      document.querySelectorAll('.preset-btn').forEach(b => b.classList.toggle('active', b === btn));
+      playClickSound(600);
+      renderGraph();
+    });
+  });
+
+  btnRecord.addEventListener('click', () => {
+    recordedPoints.push(getCurrentSnapshot());
+    playClickSound(740);
+    renderDataTable();
+    renderGraph();
+  });
+
+  btnClearData.addEventListener('click', () => {
+    recordedPoints = [];
+    playClickSound(420);
+    renderDataTable();
+    renderGraph();
+  });
+
+  elDataTbody.addEventListener('click', (e) => {
+    const delBtn = e.target.closest('[data-del-idx]');
+    if (!delBtn) return;
+    const idx = parseInt(delBtn.dataset.delIdx, 10);
+    if (!Number.isNaN(idx)) {
+      recordedPoints.splice(idx, 1);
+      playClickSound(440);
+      renderDataTable();
+      renderGraph();
+    }
+  });
+
+  btnExportCsv.addEventListener('click', () => {
+    if (recordedPoints.length === 0) return;
+    const header = '#,n (mol),V (L),1/V (1/L),T (K),T (C),P (atm),P*V (L*atm)';
+    const rows = recordedPoints.map((pt, i) =>
+      `${i + 1},${pt.n},${pt.V.toFixed(2)},${pt.invV.toFixed(6)},${pt.T.toFixed(2)},${(pt.T - 273.15).toFixed(2)},${pt.P.toFixed(3)},${pt.PV.toFixed(2)}`
+    );
+    const csv = '\uFEFF' + [header, ...rows].join('\r\n');
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'gas-laws-data.csv';
+    a.click();
+    URL.revokeObjectURL(url);
+    playClickSound(680);
+  });
+
   // --- Release Valve Visual Puff ---
   let puffParticles = [];
   function spawnValvePuff(mode) {
@@ -1719,15 +2347,28 @@
     playClickSound(500);
   });
 
-  // Pump click
+  // Pump click (capped at MAX_MOLES total to prevent lag/clutter)
   document.getElementById('pump-btn').addEventListener('pointerdown', () => {
+    const { total } = getCounts();
+    const currentMoles = Math.round(total / PARTICLES_PER_MOL);
+    const remainingMoles = Math.max(0, MAX_MOLES - currentMoles);
+    if (remainingMoles === 0 || (!state.gasASelected && !state.gasBSelected)) return;
+
     state.pumpAnim = 1.0;
     playPumpSound();
-    if (state.gasASelected) createParticles('A', MOLES_PER_ACTION * PARTICLES_PER_MOL, 1.0);
-    if (state.gasBSelected) createParticles('B', MOLES_PER_ACTION * PARTICLES_PER_MOL, 0.8);
-    if (state.gasASelected || state.gasBSelected) {
-      calculate();
+    if (state.gasASelected && state.gasBSelected) {
+      const addA = Math.min(MOLES_PER_ACTION, Math.ceil(remainingMoles / 2));
+      const addB = Math.min(MOLES_PER_ACTION, remainingMoles - addA);
+      if (addA > 0) createParticles('A', addA * PARTICLES_PER_MOL, SPEED_SCALE_A);
+      if (addB > 0) createParticles('B', addB * PARTICLES_PER_MOL, SPEED_SCALE_B);
+    } else if (state.gasASelected) {
+      const addA = Math.min(MOLES_PER_ACTION, remainingMoles);
+      createParticles('A', addA * PARTICLES_PER_MOL, SPEED_SCALE_A);
+    } else if (state.gasBSelected) {
+      const addB = Math.min(MOLES_PER_ACTION, remainingMoles);
+      createParticles('B', addB * PARTICLES_PER_MOL, SPEED_SCALE_B);
     }
+    calculate();
   });
 
   // Release Valve click
@@ -1823,6 +2464,12 @@
   let extHoldDelayId = null;
   let extRepeatId = null;
 
+  function hintLockButton() {
+    btnVolLock.classList.remove('pulse-hint');
+    void btnVolLock.offsetWidth; // restart CSS animation
+    btnVolLock.classList.add('pulse-hint');
+  }
+
   function stepExtPressure(delta, withSound = true) {
     const nextExt = Math.max(EXT_PRES_MIN, Math.min(EXT_PRES_MAX, Math.round((state.extPressure + delta) * 100) / 100));
     if (Math.abs(nextExt - state.extPressure) < 0.0001) return;
@@ -1833,6 +2480,8 @@
       state.extPressureChanging = true;
       calculate();
       state.extPressureChanging = false;
+    } else if (withSound) {
+      hintLockButton();
     }
     if (withSound) playClickSound(delta > 0 ? 580 : 460);
   }
@@ -1919,7 +2568,7 @@
   btnSound.addEventListener('click', () => {
     soundEnabled = !soundEnabled;
     const t = I18N[currentLang];
-    btnSound.textContent = soundEnabled ? t.soundOn : t.soundOff;
+    document.getElementById('lbl-sound').textContent = soundEnabled ? t.soundOn : t.soundOff;
   });
 
   function resetSimulator() {
@@ -2016,8 +2665,8 @@
     state.boundsY = Math.max(0, state.pistonY - PISTON_MIN);
     state.boundsH = Math.max(12, CANVAS_H - state.boundsY);
 
-    // Step & Draw Particles (normalized to SWF's 24 FPS)
-    const speedFactor = (state.temp / TEMP_MAX) * 2;
+    // Step & Draw Particles (true v ~ sqrt(T) scaling, normalized to 24 FPS)
+    const speedFactor = Math.sqrt(state.temp / INITIAL_TEMP);
     const frameStep = dt * 24;
 
     ctx.clearRect(0, 0, CANVAS_W, CANVAS_H);
